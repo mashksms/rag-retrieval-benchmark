@@ -1,0 +1,173 @@
+[
+  {
+    "id": "grouping",
+    "question": "Keep every record belonging to one patient on the same side of each validation split.",
+    "evidence": {
+      "cross_validation": "GroupKFold"
+    }
+  },
+  {
+    "id": "imputation",
+    "question": "How can I fill in a measurement using values from similar rows instead of a global mean?",
+    "evidence": {
+      "impute": "KNNImputer"
+    }
+  },
+  {
+    "id": "kernels",
+    "question": "What does increasing gamma do to the spatial influence of a training point in an RBF classifier?",
+    "evidence": {
+      "svm": "defines how much influence a single training example has"
+    }
+  },
+  {
+    "id": "composition",
+    "question": "How can I apply different feature transformations to named columns and join the resulting matrices?",
+    "evidence": {
+      "compose": "different transformations for different columns"
+    }
+  },
+  {
+    "id": "density",
+    "question": "How do I locate crowded regions and leave isolated observations without a cluster?",
+    "evidence": {
+      "clustering": "core samples"
+    }
+  },
+  {
+    "id": "bagging",
+    "question": "Can a forest estimate generalization error from rows omitted from individual bootstrap samples?",
+    "evidence": {
+      "ensemble": "oob_score=True"
+    }
+  },
+  {
+    "id": "scaling",
+    "question": "Compare centering and scaling by standard deviation with an approach that is less affected by extreme values.",
+    "evidence": {
+      "preprocessing": "RobustScaler"
+    }
+  },
+  {
+    "id": "selection",
+    "question": "How can I drop columns with almost no variation?",
+    "evidence": {
+      "feature_selection": "VarianceThreshold"
+    }
+  },
+  {
+    "id": "language",
+    "question": "How can I turn counts of words into weights that downplay terms found in almost every document?",
+    "evidence": {
+      "feature_extraction": "TfidfTransformer"
+    }
+  },
+  {
+    "id": "neighbor-search",
+    "question": "When might a tree index accelerate looking up nearby training points in feature space?",
+    "evidence": {
+      "neighbors": "KDTree"
+    }
+  },
+  {
+    "id": "calibration",
+    "question": "Which plot checks whether events predicted at about 70 percent actually occur about 70 percent of the time?",
+    "evidence": {
+      "calibration": "reliability"
+    }
+  },
+  {
+    "id": "capacity",
+    "question": "Where can I see training and validation scores as I increase the number of examples available for fitting?",
+    "evidence": {
+      "learning_curve": "learning curve"
+    }
+  },
+  {
+    "id": "parameter-budget",
+    "question": "How can I evaluate a fixed number of parameter combinations drawn from distributions instead of enumerating a full grid?",
+    "evidence": {
+      "grid_search": "RandomizedSearchCV"
+    }
+  },
+  {
+    "id": "decision-boundaries",
+    "question": "Why does allowing a separate covariance matrix for each class change the shape of the decision boundary?",
+    "evidence": {
+      "lda_qda": "quadratic"
+    }
+  },
+  {
+    "id": "sparsity",
+    "question": "Which regression penalty can drive coefficients to zero, and where is coefficient-based feature selection described?",
+    "evidence": {
+      "linear_model": "Lasso",
+      "feature_selection": "SelectFromModel"
+    }
+  },
+  {
+    "id": "class-imbalance",
+    "question": "Where can I read about keeping class proportions in folds and measuring the precision-recall tradeoff on rare positives?",
+    "evidence": {
+      "cross_validation": "StratifiedKFold",
+      "model_evaluation": "precision-recall"
+    }
+  },
+  {
+    "id": "anomaly",
+    "question": "I have clean training data and want to flag unusual rows arriving tomorrow. How does that differ from finding anomalies in my training data?",
+    "evidence": {
+      "outlier_detection": "novelty detection"
+    }
+  },
+  {
+    "id": "regularization-tree",
+    "question": "How can I prune a fitted tree by penalizing its complexity?",
+    "evidence": {
+      "tree": "cost complexity"
+    }
+  },
+  {
+    "id": "composition-mixed-types",
+    "question": "I need to turn category names into indicator columns and apply that encoding only to selected inputs. Which guides cover both steps?",
+    "evidence": {
+      "preprocessing": "transforms each categorical feature",
+      "compose": "different transformations for different columns"
+    }
+  },
+  {
+    "id": "permutation",
+    "question": "How can I assess a fitted model by scrambling one input column and measuring the score drop?",
+    "evidence": {
+      "permutation_importance": "permutation importance"
+    }
+  },
+  {
+    "id": "labels",
+    "question": "Which strategies train a binary model per class or per class pair when the original classifier is binary?",
+    "evidence": {
+      "multiclass": "OneVsOneClassifier"
+    }
+  },
+  {
+    "id": "covariance",
+    "question": "What can I do if the empirical covariance estimate is unstable because I have too few observations?",
+    "evidence": {
+      "covariance": "LedoitWolf"
+    }
+  },
+  {
+    "id": "decomposition",
+    "question": "How can I reduce dimensionality by keeping directions along which the data vary the most?",
+    "evidence": {
+      "decomposition": "Principal component analysis"
+    }
+  },
+  {
+    "id": "linear",
+    "question": "Which least-squares estimator adds a penalty proportional to the squared norm of the coefficients?",
+    "evidence": {
+      "linear_model": "Ridge"
+    }
+  }
+]

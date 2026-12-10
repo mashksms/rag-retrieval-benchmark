@@ -1,10 +1,9 @@
 # rag-retrieval-benchmark
 
-A research project on retrieval for retrieval-augmented generation (RAG)
-using the scikit-learn User Guide. The corpus builder samples eight guide
-pages and treats each page as one retrieval document.
+A page-level retrieval benchmark for retrieval-augmented generation using
+the scikit-learn User Guide.
 
-## Build the corpus
+## Corpus and questions
 
 Use Python 3.13 and run from the repository root:
 
@@ -12,39 +11,26 @@ Use Python 3.13 and run from the repository root:
 python3 build_corpus.py
 ```
 
-The script downloads reStructuredText source from a fixed revision of
-scikit-learn 1.8.0 and writes document IDs, source URLs, and text to
-`data/corpus/documents.jsonl`. It saves the upstream BSD 3-Clause notice
-as `data/corpus/COPYING`. Generated files are excluded from Git.
+The builder fetches 27 pages from scikit-learn 1.8.0 at revision
+`646da0f072a8afef6a980aa427a710311e67eb9d`. It saves the source URL for each
+page and the upstream BSD 3-Clause notice in the local corpus directory.
+A lightweight reStructuredText cleaner keeps heading text, paragraphs, and
+inline link labels. It removes directive blocks for figures, includes, code,
+and display math. The cleaner does not expand Sphinx includes or resolve
+cross-references. Some example output and inline notation can remain.
 
-The corpus covers eight selected topics and uses raw source, including
-markup and unexpanded Sphinx directives. Results on this subset would apply
-only to retrieval within the sampled corpus.
+The dataset contains 24 development and 12 test questions, with 42
+binary relevance judgments. Question and answer intents are assigned to
+one split. Both splits use the same document index, and source pages can
+appear in both. The labels include single-source and multi-source questions,
+as well as paraphrases written without the names of the expected estimators.
 
-## Sources
+The questions and judgments are assistant-authored drafts. Evidence markers
+identify passages in the pinned pages and are checked against the corpus.
+Independent human review and exhaustive relevance assessment are pending.
 
-- [Pinned scikit-learn source](https://github.com/scikit-learn/scikit-learn/tree/646da0f072a8afef6a980aa427a710311e67eb9d/doc/modules)
+The original eight-page pilot can still be reproduced with
+`python3 run_pilot.py` after rebuilding the corpus.
+
+- [Pinned User Guide source](https://github.com/scikit-learn/scikit-learn/tree/646da0f072a8afef6a980aa427a710311e67eb9d/doc/modules)
 - [Upstream license](https://github.com/scikit-learn/scikit-learn/blob/646da0f072a8afef6a980aa427a710311e67eb9d/COPYING)
-
-## Lexical retrieval pilot
-
-```sh
-python3 run_pilot.py
-```
-
-The runner compares cosine similarity over normalized TF-IDF vectors with
-BM25 (`k1=1.2`, `b=0.75`). Both methods use the same lowercase word tokenizer
-and estimate document frequencies from the corpus. Ties are ordered by
-document ID. The runner prints the top three document IDs per query and
-macro-averages Recall@3, full-ranking MRR, and binary NDCG@3.
-
-| Method | Recall@3 | MRR | NDCG@3 |
-| --- | ---: | ---: | ---: |
-| TF-IDF | 0.833 | 0.854 | 0.833 |
-| BM25 | 1.000 | 0.917 | 0.938 |
-
-The pilot contains six hand-written development questions with one judged
-source each. The limited relevance judgments may miss other useful sources.
-The difference in Recall@3 comes from a single question about column-wise
-transformations. The pilot has no held-out test set and does not establish
-which method performs better on the full User Guide.

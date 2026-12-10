@@ -1,0 +1,89 @@
+[
+  {
+    "id": "ordered-samples",
+    "question": "How do I validate a forecasting-style estimator without fitting on observations that occur after the validation period?",
+    "evidence": {
+      "cross_validation": "TimeSeriesSplit"
+    }
+  },
+  {
+    "id": "missing-flags",
+    "question": "Can I keep a separate indicator for the fact that a measurement was absent, even after filling it in?",
+    "evidence": {
+      "impute": "MissingIndicator"
+    }
+  },
+  {
+    "id": "margin",
+    "question": "Which observations determine a maximum-margin separator, and why can most other points be discarded after fitting?",
+    "evidence": {
+      "svm": "support vectors"
+    }
+  },
+  {
+    "id": "mixture",
+    "question": "How do I compare alternative numbers of Gaussian components using a criterion that penalizes model complexity?",
+    "evidence": {
+      "mixture": "BIC"
+    }
+  },
+  {
+    "id": "posterior",
+    "question": "Where do I find a nonlinear regression method that returns uncertainty along with its point prediction?",
+    "evidence": {
+      "gaussian_process": "mean and standard deviation as output"
+    }
+  },
+  {
+    "id": "manifold",
+    "question": "Which method tries to preserve distances measured by paths along a neighborhood graph when embedding points in two dimensions?",
+    "evidence": {
+      "manifold": "Isomap"
+    }
+  },
+  {
+    "id": "multinomial",
+    "question": "Which count-based probabilistic classifier is commonly used for document classification, and where do I turn raw documents into token counts?",
+    "evidence": {
+      "naive_bayes": "MultinomialNB",
+      "feature_extraction": "CountVectorizer"
+    }
+  },
+  {
+    "id": "stacking",
+    "question": "How can several estimators feed their predictions to a final estimator while using held-out predictions to train that final estimator?",
+    "evidence": {
+      "ensemble": "Stacking"
+    }
+  },
+  {
+    "id": "joint-search",
+    "question": "How can I tune preprocessing and estimator settings together while ensuring transformations are fitted separately inside each fold?",
+    "evidence": {
+      "compose": "joint parameter estimation",
+      "cross_validation": "be learnt from a training set and applied to held-out data"
+    }
+  },
+  {
+    "id": "correlated-inputs",
+    "question": "When two inputs carry similar information, why might independently shuffling either one make both look dispensable?",
+    "evidence": {
+      "permutation_importance": "When two features are correlated"
+    }
+  },
+  {
+    "id": "binary-score",
+    "question": "Which score measures the quality of predicted probabilities using squared error, and which guide discusses how to interpret it for calibration?",
+    "evidence": {
+      "model_evaluation": "Brier",
+      "calibration": "Brier"
+    }
+  },
+  {
+    "id": "wide-matrix",
+    "question": "How can I project a large sparse term matrix into a low-dimensional space without first centering every column?",
+    "evidence": {
+      "decomposition": "TruncatedSVD"
+    }
+  }
+]

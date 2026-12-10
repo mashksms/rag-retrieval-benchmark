@@ -47,7 +47,7 @@ def metrics(
 
 
 def main() -> None:
-    corpus_path = OUTPUT / "documents.jsonl"
+    corpus_path = OUTPUT / "pilot_documents.jsonl"
     lines = corpus_path.read_text(encoding="utf-8").splitlines()
     documents = [json.loads(line) for line in lines]
     questions_path = OUTPUT.parent / "pilot_questions.json"
