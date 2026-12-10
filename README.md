@@ -25,3 +25,26 @@ only to retrieval within the sampled corpus.
 
 - [Pinned scikit-learn source](https://github.com/scikit-learn/scikit-learn/tree/646da0f072a8afef6a980aa427a710311e67eb9d/doc/modules)
 - [Upstream license](https://github.com/scikit-learn/scikit-learn/blob/646da0f072a8afef6a980aa427a710311e67eb9d/COPYING)
+
+## Lexical retrieval pilot
+
+```sh
+python3 run_pilot.py
+```
+
+The runner compares cosine similarity over normalized TF-IDF vectors with
+BM25 (`k1=1.2`, `b=0.75`). Both methods use the same lowercase word tokenizer
+and estimate document frequencies from the corpus. Ties are ordered by
+document ID. The runner prints the top three document IDs per query and
+macro-averages Recall@3, full-ranking MRR, and binary NDCG@3.
+
+| Method | Recall@3 | MRR | NDCG@3 |
+| --- | ---: | ---: | ---: |
+| TF-IDF | 0.833 | 0.854 | 0.833 |
+| BM25 | 1.000 | 0.917 | 0.938 |
+
+The pilot contains six hand-written development questions with one judged
+source each. The limited relevance judgments may miss other useful sources.
+The difference in Recall@3 comes from a single question about column-wise
+transformations. The pilot has no held-out test set and does not establish
+which method performs better on the full User Guide.

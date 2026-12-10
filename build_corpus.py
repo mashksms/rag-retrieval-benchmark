@@ -6,7 +6,8 @@ from urllib.request import urlopen
 
 
 REVISION = "646da0f072a8afef6a980aa427a710311e67eb9d"
-SOURCE = f"https://raw.githubusercontent.com/scikit-learn/scikit-learn/{REVISION}"
+UPSTREAM = "https://raw.githubusercontent.com/scikit-learn/scikit-learn"
+SOURCE = f"{UPSTREAM}/{REVISION}"
 OUTPUT = Path(__file__).resolve().parent / "data" / "corpus"
 PAGES = (
     "clustering",
@@ -40,7 +41,9 @@ def main() -> None:
 
     OUTPUT.mkdir(parents=True, exist_ok=True)
     (OUTPUT / "COPYING").write_bytes(license_text)
-    payload = "".join(json.dumps(doc, ensure_ascii=False) + "\n" for doc in documents)
+    payload = "".join(
+        json.dumps(doc, ensure_ascii=False) + "\n" for doc in documents
+    )
     corpus_path = OUTPUT / "documents.jsonl"
     temporary_path = corpus_path.with_suffix(".tmp")
     temporary_path.write_text(payload, encoding="utf-8")

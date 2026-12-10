@@ -1,0 +1,26 @@
+[
+  {
+    "question": "How can I split training and validation folds so that samples from the same patient never appear in both?",
+    "relevant": ["cross_validation"]
+  },
+  {
+    "question": "How can I replace missing values using the nearest observations in feature space?",
+    "relevant": ["impute"]
+  },
+  {
+    "question": "What does gamma control in an RBF kernel, and what happens when it is large?",
+    "relevant": ["svm"]
+  },
+  {
+    "question": "How can I transform numeric and categorical columns separately and concatenate the transformed features?",
+    "relevant": ["compose"]
+  },
+  {
+    "question": "How does DBSCAN identify core samples and mark noise?",
+    "relevant": ["clustering"]
+  },
+  {
+    "question": "How can I estimate a random forest's error using training samples left out of each bootstrap sample?",
+    "relevant": ["ensemble"]
+  }
+]
