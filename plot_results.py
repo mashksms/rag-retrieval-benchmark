@@ -2,10 +2,6 @@
 
 import csv
 
-import matplotlib
-
-matplotlib.use("Agg")
-
 from matplotlib import pyplot as plt
 
 from benchmark import MEASURES, ROOT
@@ -16,8 +12,10 @@ COLORS = ("#29648A", "#2C7C58", "#9A4D32")
 
 
 def main() -> None:
+    plt.switch_backend("Agg")
     results = ROOT / "results"
     figure, axes = plt.subplots(2, 2, figsize=(10, 6), layout="constrained")
+    axes[1, 1].sharex(axes[0, 1])
     for row_index, split in enumerate(("dev", "test")):
         with (results / f"{split}_summary.csv").open(newline="") as source:
             methods = list(csv.DictReader(source))

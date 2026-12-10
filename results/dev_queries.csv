@@ -1,0 +1,73 @@
+split,method,query_id,recall_at_1,recall_at_3,recall_at_5,mrr,ndcg_at_3,latency_median_ms,top_5,relevant
+dev,TF-IDF,grouping,1.0,1.0,1.0,1.0,1.0,0.034583,cross_validation learning_curve ensemble tree calibration,cross_validation
+dev,TF-IDF,imputation,0.0,0.0,0.0,0.14285714285714285,0.0,0.036584,preprocessing feature_extraction clustering compose ensemble,impute
+dev,TF-IDF,kernels,0.0,1.0,1.0,0.5,0.6309297535714575,0.038958,ensemble svm feature_extraction linear_model learning_curve,svm
+dev,TF-IDF,composition,0.0,1.0,1.0,0.5,0.6309297535714575,0.033875,preprocessing compose ensemble permutation_importance feature_selection,compose
+dev,TF-IDF,density,1.0,1.0,1.0,1.0,1.0,0.029125,clustering outlier_detection cross_validation preprocessing compose,clustering
+dev,TF-IDF,bagging,1.0,1.0,1.0,1.0,1.0,0.028959,ensemble learning_curve cross_validation compose preprocessing,ensemble
+dev,TF-IDF,scaling,1.0,1.0,1.0,1.0,1.0,0.037416,preprocessing cross_validation svm impute linear_model,preprocessing
+dev,TF-IDF,selection,0.0,0.0,0.0,0.16666666666666666,0.0,0.025084,preprocessing compose cross_validation impute linear_model,feature_selection
+dev,TF-IDF,language,1.0,1.0,1.0,1.0,1.0,0.038125,feature_extraction naive_bayes decomposition clustering ensemble,feature_extraction
+dev,TF-IDF,neighbor-search,1.0,1.0,1.0,1.0,1.0,0.031583,neighbors tree ensemble permutation_importance clustering,neighbors
+dev,TF-IDF,calibration,0.0,0.0,0.0,0.14285714285714285,0.0,0.034667,ensemble model_evaluation grid_search learning_curve linear_model,calibration
+dev,TF-IDF,capacity,1.0,1.0,1.0,1.0,1.0,0.039334,learning_curve cross_validation model_evaluation ensemble svm,learning_curve
+dev,TF-IDF,parameter-budget,1.0,1.0,1.0,1.0,1.0,0.038209,grid_search ensemble mixture clustering linear_model,grid_search
+dev,TF-IDF,decision-boundaries,0.0,1.0,1.0,0.5,0.6309297535714575,0.037125,covariance lda_qda ensemble tree decomposition,lda_qda
+dev,TF-IDF,sparsity,0.5,1.0,1.0,1.0,1.0,0.037333,feature_selection linear_model svm preprocessing ensemble,feature_selection linear_model
+dev,TF-IDF,class-imbalance,0.5,1.0,1.0,1.0,1.0,0.041625,model_evaluation cross_validation svm linear_model ensemble,cross_validation model_evaluation
+dev,TF-IDF,anomaly,1.0,1.0,1.0,1.0,1.0,0.045292,outlier_detection learning_curve preprocessing cross_validation svm,outlier_detection
+dev,TF-IDF,regularization-tree,1.0,1.0,1.0,1.0,1.0,0.02775,tree neighbors ensemble compose linear_model,tree
+dev,TF-IDF,composition-mixed-types,0.5,1.0,1.0,1.0,1.0,0.045042,preprocessing compose feature_selection feature_extraction learning_curve,compose preprocessing
+dev,TF-IDF,permutation,0.0,0.0,1.0,0.25,0.0,0.038625,learning_curve model_evaluation compose permutation_importance preprocessing,permutation_importance
+dev,TF-IDF,labels,0.0,1.0,1.0,0.3333333333333333,0.5,0.035708,calibration model_evaluation multiclass ensemble linear_model,multiclass
+dev,TF-IDF,covariance,1.0,1.0,1.0,1.0,1.0,0.037292,covariance lda_qda outlier_detection preprocessing model_evaluation,covariance
+dev,TF-IDF,decomposition,0.0,1.0,1.0,0.5,0.6309297535714575,0.033417,ensemble decomposition model_evaluation linear_model svm,decomposition
+dev,TF-IDF,linear,1.0,1.0,1.0,1.0,1.0,0.033959,linear_model ensemble decomposition model_evaluation svm,linear_model
+dev,BM25,grouping,1.0,1.0,1.0,1.0,1.0,0.0675,cross_validation clustering linear_model naive_bayes decomposition,cross_validation
+dev,BM25,imputation,0.0,0.0,0.0,0.16666666666666666,0.0,0.064458,preprocessing clustering manifold covariance cross_validation,impute
+dev,BM25,kernels,1.0,1.0,1.0,1.0,1.0,0.073167,svm grid_search linear_model neighbors ensemble,svm
+dev,BM25,composition,1.0,1.0,1.0,1.0,1.0,0.061625,compose preprocessing feature_extraction clustering ensemble,compose
+dev,BM25,density,0.0,0.0,1.0,0.25,0.0,0.054333,outlier_detection cross_validation neighbors clustering tree,clustering
+dev,BM25,bagging,1.0,1.0,1.0,1.0,1.0,0.052459,ensemble cross_validation preprocessing impute model_evaluation,ensemble
+dev,BM25,scaling,1.0,1.0,1.0,1.0,1.0,0.071125,preprocessing cross_validation manifold model_evaluation svm,preprocessing
+dev,BM25,selection,0.0,0.0,0.0,0.05263157894736842,0.0,0.043875,cross_validation preprocessing compose model_evaluation impute,feature_selection
+dev,BM25,language,1.0,1.0,1.0,1.0,1.0,0.072375,feature_extraction decomposition clustering naive_bayes linear_model,feature_extraction
+dev,BM25,neighbor-search,1.0,1.0,1.0,1.0,1.0,0.059208,neighbors ensemble clustering tree manifold,neighbors
+dev,BM25,calibration,0.0,0.0,0.0,0.16666666666666666,0.0,0.068209,linear_model tree clustering grid_search model_evaluation,calibration
+dev,BM25,capacity,0.0,0.0,0.0,0.14285714285714285,0.0,0.067084,svm model_evaluation ensemble grid_search feature_selection,learning_curve
+dev,BM25,parameter-budget,1.0,1.0,1.0,1.0,1.0,0.069459,grid_search linear_model cross_validation preprocessing mixture,grid_search
+dev,BM25,decision-boundaries,0.0,0.0,0.0,0.125,0.0,0.070541,svm outlier_detection ensemble clustering gaussian_process,lda_qda
+dev,BM25,sparsity,0.5,0.5,0.5,1.0,0.6131471927654584,0.069292,linear_model svm decomposition covariance model_evaluation,feature_selection linear_model
+dev,BM25,class-imbalance,0.5,1.0,1.0,1.0,1.0,0.088583,model_evaluation cross_validation clustering impute linear_model,cross_validation model_evaluation
+dev,BM25,anomaly,1.0,1.0,1.0,1.0,1.0,0.086,outlier_detection preprocessing model_evaluation clustering impute,outlier_detection
+dev,BM25,regularization-tree,1.0,1.0,1.0,1.0,1.0,0.054083,tree neighbors svm ensemble outlier_detection,tree
+dev,BM25,composition-mixed-types,0.5,1.0,1.0,1.0,0.9197207891481876,0.083666,preprocessing feature_extraction compose model_evaluation naive_bayes,compose preprocessing
+dev,BM25,permutation,0.0,0.0,0.0,0.16666666666666666,0.0,0.067083,impute model_evaluation compose preprocessing calibration,permutation_importance
+dev,BM25,labels,1.0,1.0,1.0,1.0,1.0,0.063333,multiclass model_evaluation clustering ensemble calibration,multiclass
+dev,BM25,covariance,1.0,1.0,1.0,1.0,1.0,0.069042,covariance mixture clustering gaussian_process tree,covariance
+dev,BM25,decomposition,0.0,0.0,1.0,0.2,0.0,0.061375,neighbors lda_qda feature_selection ensemble decomposition,decomposition
+dev,BM25,linear,1.0,1.0,1.0,1.0,1.0,0.063542,linear_model decomposition svm covariance feature_extraction,linear_model
+dev,MiniLM,grouping,1.0,1.0,1.0,1.0,1.0,4.211875,cross_validation tree ensemble grid_search linear_model,cross_validation
+dev,MiniLM,imputation,0.0,0.0,1.0,0.25,0.0,4.313167,gaussian_process model_evaluation clustering impute preprocessing,impute
+dev,MiniLM,kernels,0.0,1.0,1.0,0.3333333333333333,0.5,5.014625,outlier_detection gaussian_process svm neighbors ensemble,svm
+dev,MiniLM,composition,1.0,1.0,1.0,1.0,1.0,4.165959,compose linear_model preprocessing decomposition feature_extraction,compose
+dev,MiniLM,density,1.0,1.0,1.0,1.0,1.0,3.451625,clustering outlier_detection mixture neighbors manifold,clustering
+dev,MiniLM,bagging,1.0,1.0,1.0,1.0,1.0,4.748625,ensemble grid_search calibration impute tree,ensemble
+dev,MiniLM,scaling,1.0,1.0,1.0,1.0,1.0,4.859042,preprocessing manifold linear_model clustering neighbors,preprocessing
+dev,MiniLM,selection,0.0,0.0,0.0,0.125,0.0,2.633792,preprocessing compose decomposition manifold covariance,feature_selection
+dev,MiniLM,language,1.0,1.0,1.0,1.0,1.0,4.857833,feature_extraction model_evaluation naive_bayes decomposition mixture,feature_extraction
+dev,MiniLM,neighbor-search,1.0,1.0,1.0,1.0,1.0,4.030708,neighbors manifold ensemble tree clustering,neighbors
+dev,MiniLM,calibration,1.0,1.0,1.0,1.0,1.0,4.861459,calibration partial_dependence model_evaluation learning_curve linear_model,calibration
+dev,MiniLM,capacity,1.0,1.0,1.0,1.0,1.0,4.96775,learning_curve model_evaluation grid_search cross_validation ensemble,learning_curve
+dev,MiniLM,parameter-budget,1.0,1.0,1.0,1.0,1.0,5.188541,grid_search gaussian_process compose model_evaluation cross_validation,grid_search
+dev,MiniLM,decision-boundaries,1.0,1.0,1.0,1.0,1.0,4.975333,lda_qda svm gaussian_process tree outlier_detection,lda_qda
+dev,MiniLM,sparsity,0.5,1.0,1.0,1.0,1.0,4.927167,linear_model feature_selection permutation_importance svm lda_qda,feature_selection linear_model
+dev,MiniLM,class-imbalance,0.5,1.0,1.0,1.0,1.0,5.862667,model_evaluation cross_validation ensemble gaussian_process outlier_detection,cross_validation model_evaluation
+dev,MiniLM,anomaly,1.0,1.0,1.0,1.0,1.0,6.760583,outlier_detection model_evaluation linear_model feature_extraction clustering,outlier_detection
+dev,MiniLM,regularization-tree,1.0,1.0,1.0,1.0,1.0,3.501083,tree neighbors outlier_detection clustering ensemble,tree
+dev,MiniLM,composition-mixed-types,0.5,0.5,1.0,1.0,0.6131471927654584,5.827209,preprocessing ensemble feature_extraction compose impute,compose preprocessing
+dev,MiniLM,permutation,0.0,0.0,0.0,0.08333333333333333,0.0,4.321666,cross_validation model_evaluation linear_model grid_search feature_selection,permutation_importance
+dev,MiniLM,labels,1.0,1.0,1.0,1.0,1.0,4.987583,multiclass ensemble calibration naive_bayes linear_model,multiclass
+dev,MiniLM,covariance,1.0,1.0,1.0,1.0,1.0,4.98275,covariance outlier_detection lda_qda learning_curve gaussian_process,covariance
+dev,MiniLM,decomposition,0.0,1.0,1.0,0.5,0.6309297535714575,4.744417,manifold decomposition neighbors ensemble preprocessing,decomposition
+dev,MiniLM,linear,0.0,1.0,1.0,0.5,0.6309297535714575,4.905125,lda_qda linear_model svm model_evaluation grid_search,linear_model

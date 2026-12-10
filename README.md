@@ -86,3 +86,28 @@ Dense windows keep the evaluation unit at page level, but max pooling across
 windows can favor longer pages. Differences may reflect both the scoring
 method and how each method represents a long page. Latency is
 machine-specific and measures the in-memory implementations on this corpus.
+
+## Results
+
+The recorded runs used an Apple M4 CPU, macOS 15.6.1, and Python 3.13.7.
+Two corpus builds produced the same SHA-256 for `documents.jsonl`:
+`b65e9348a9972e75a5fe2dc67bb8b2bccf9c7c30d64274efb8b7dac97f499a3d`.
+
+| Split | Method | Recall@1 | Recall@3 | Recall@5 | MRR | NDCG@3 | p50 ms | p95 ms |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Dev | TF-IDF | 0.563 | 0.833 | 0.875 | 0.751 | 0.751 | 0.037 | 0.055 |
+| Dev | BM25 | 0.604 | 0.646 | 0.729 | 0.720 | 0.647 | 0.069 | 0.089 |
+| Dev | MiniLM | 0.688 | 0.854 | 0.917 | 0.825 | 0.807 | 4.860 | 5.902 |
+| Test | TF-IDF | 0.375 | 0.667 | 0.833 | 0.618 | 0.588 | 0.040 | 0.063 |
+| Test | BM25 | 0.500 | 0.875 | 0.917 | 0.741 | 0.756 | 0.078 | 0.092 |
+| Test | MiniLM | 0.583 | 0.875 | 0.917 | 0.788 | 0.793 | 5.743 | 7.261 |
+
+MiniLM and BM25 had the same test Recall@3 and Recall@5. MiniLM had higher
+test MRR and NDCG@3, with higher query latency. The relative ordering of
+TF-IDF and BM25 by Recall@3 changed across splits. With 12 test questions,
+individual queries and incomplete labels can noticeably move the averages.
+
+- Development [summary](results/dev_summary.csv) and [per-query results](results/dev_queries.csv)
+- Test [summary](results/test_summary.csv) and [per-query results](results/test_queries.csv)
+- [Quality and latency charts](results/comparison.png)
+- [Development error analysis](results/dev_error_analysis.md)

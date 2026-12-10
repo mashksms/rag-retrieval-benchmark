@@ -1,0 +1,37 @@
+split,method,query_id,recall_at_1,recall_at_3,recall_at_5,mrr,ndcg_at_3,latency_median_ms,top_5,relevant
+test,TF-IDF,ordered-samples,0.0,1.0,1.0,0.5,0.6309297535714575,0.036166,learning_curve cross_validation covariance feature_selection permutation_importance,cross_validation
+test,TF-IDF,missing-flags,0.0,0.0,0.0,0.08333333333333333,0.0,0.040125,compose feature_extraction linear_model decomposition model_evaluation,impute
+test,TF-IDF,margin,1.0,1.0,1.0,1.0,1.0,0.0375,svm compose preprocessing clustering outlier_detection,svm
+test,TF-IDF,mixture,1.0,1.0,1.0,1.0,1.0,0.035375,mixture decomposition tree permutation_importance linear_model,mixture
+test,TF-IDF,posterior,0.0,0.0,0.0,0.045454545454545456,0.0,0.036666,linear_model calibration neighbors preprocessing compose,gaussian_process
+test,TF-IDF,manifold,1.0,1.0,1.0,1.0,1.0,0.04025,manifold neighbors clustering calibration preprocessing,manifold
+test,TF-IDF,multinomial,0.5,1.0,1.0,1.0,1.0,0.044166,feature_extraction naive_bayes calibration multiclass decomposition,feature_extraction naive_bayes
+test,TF-IDF,stacking,0.0,0.0,1.0,0.2,0.0,0.037959,cross_validation calibration learning_curve compose ensemble,ensemble
+test,TF-IDF,joint-search,0.5,1.0,1.0,1.0,0.9197207891481876,0.040666,cross_validation preprocessing compose ensemble learning_curve,compose cross_validation
+test,TF-IDF,correlated-inputs,0.0,0.0,1.0,0.25,0.0,0.033584,cross_validation preprocessing multiclass permutation_importance partial_dependence,permutation_importance
+test,TF-IDF,binary-score,0.5,1.0,1.0,1.0,1.0,0.041208,calibration model_evaluation learning_curve ensemble clustering,calibration model_evaluation
+test,TF-IDF,wide-matrix,0.0,1.0,1.0,0.3333333333333333,0.5,0.0405,preprocessing compose decomposition feature_extraction covariance,decomposition
+test,BM25,ordered-samples,1.0,1.0,1.0,1.0,1.0,0.070334,cross_validation feature_extraction preprocessing tree clustering,cross_validation
+test,BM25,missing-flags,1.0,1.0,1.0,1.0,1.0,0.078667,impute compose calibration feature_extraction model_evaluation,impute
+test,BM25,margin,1.0,1.0,1.0,1.0,1.0,0.073459,svm tree naive_bayes outlier_detection clustering,svm
+test,BM25,mixture,1.0,1.0,1.0,1.0,1.0,0.070292,mixture clustering ensemble decomposition naive_bayes,mixture
+test,BM25,posterior,0.0,0.0,0.0,0.05555555555555555,0.0,0.068958,linear_model calibration neighbors manifold preprocessing,gaussian_process
+test,BM25,manifold,1.0,1.0,1.0,1.0,1.0,0.082708,manifold neighbors clustering outlier_detection decomposition,manifold
+test,BM25,multinomial,0.5,1.0,1.0,1.0,1.0,0.090041,feature_extraction naive_bayes model_evaluation decomposition gaussian_process,feature_extraction naive_bayes
+test,BM25,stacking,0.0,1.0,1.0,0.5,0.6309297535714575,0.070209,cross_validation ensemble grid_search multiclass impute,ensemble
+test,BM25,joint-search,0.0,1.0,1.0,0.5,0.6934264036172708,0.081792,preprocessing compose cross_validation linear_model feature_extraction,compose cross_validation
+test,BM25,correlated-inputs,0.0,1.0,1.0,0.3333333333333333,0.5,0.064291,preprocessing cross_validation permutation_importance decomposition naive_bayes,permutation_importance
+test,BM25,binary-score,0.5,0.5,1.0,1.0,0.6131471927654584,0.08025,model_evaluation tree clustering calibration svm,calibration model_evaluation
+test,BM25,wide-matrix,0.0,1.0,1.0,0.5,0.6309297535714575,0.07625,preprocessing decomposition feature_extraction manifold tree,decomposition
+test,MiniLM,ordered-samples,1.0,1.0,1.0,1.0,1.0,6.006667,cross_validation compose learning_curve linear_model model_evaluation,cross_validation
+test,MiniLM,missing-flags,1.0,1.0,1.0,1.0,1.0,5.644167,impute model_evaluation clustering multiclass tree,impute
+test,MiniLM,margin,1.0,1.0,1.0,1.0,1.0,5.275208,svm linear_model clustering tree outlier_detection,svm
+test,MiniLM,mixture,1.0,1.0,1.0,1.0,1.0,5.100125,mixture lda_qda decomposition multiclass gaussian_process,mixture
+test,MiniLM,posterior,0.0,0.0,0.0,0.125,0.0,4.79025,linear_model outlier_detection partial_dependence learning_curve model_evaluation,gaussian_process
+test,MiniLM,manifold,1.0,1.0,1.0,1.0,1.0,5.185833,manifold neighbors feature_extraction clustering decomposition,manifold
+test,MiniLM,multinomial,0.5,1.0,1.0,1.0,1.0,6.752875,naive_bayes feature_extraction model_evaluation multiclass decomposition,feature_extraction naive_bayes
+test,MiniLM,stacking,1.0,1.0,1.0,1.0,1.0,7.289875,ensemble calibration compose multiclass cross_validation,ensemble
+test,MiniLM,joint-search,0.0,0.5,1.0,0.5,0.38685280723454163,6.089083,preprocessing compose covariance cross_validation ensemble,compose cross_validation
+test,MiniLM,correlated-inputs,0.0,1.0,1.0,0.3333333333333333,0.5,5.89425,clustering cross_validation permutation_importance partial_dependence gaussian_process,permutation_importance
+test,MiniLM,binary-score,0.5,1.0,1.0,1.0,1.0,6.727625,model_evaluation calibration learning_curve ensemble grid_search,calibration model_evaluation
+test,MiniLM,wide-matrix,0.0,1.0,1.0,0.5,0.6309297535714575,5.198833,preprocessing decomposition manifold feature_extraction neighbors,decomposition
