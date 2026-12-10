@@ -36,7 +36,14 @@ def rank(doc_ids: list[str], scores: list[float]) -> list[str]:
 def metrics(
     ranking: list[str], relevant: set[str], k: int
 ) -> tuple[float, float, float]:
-    hits = [i for i, doc_id in enumerate(ranking, 1) if doc_id in relevant]
+    if k < 1:
+        raise ValueError("k must be positive")
+    if not relevant:
+        return 0.0, 0.0, 0.0
+    unique_ranking = dict.fromkeys(ranking)
+    hits = [
+        i for i, doc_id in enumerate(unique_ranking, 1) if doc_id in relevant
+    ]
     top_hits = [i for i in hits if i <= k]
     dcg = sum(1 / log2(i + 1) for i in top_hits)
     ideal_hits = min(k, len(relevant))
@@ -46,13 +53,7 @@ def metrics(
     return recall, reciprocal_rank, dcg / ideal_dcg
 
 
-def main() -> None:
-    corpus_path = OUTPUT / "pilot_documents.jsonl"
-    lines = corpus_path.read_text(encoding="utf-8").splitlines()
-    documents = [json.loads(line) for line in lines]
-    questions_path = OUTPUT.parent / "pilot_questions.json"
-    questions = json.loads(questions_path.read_text(encoding="utf-8"))
-    doc_ids = [doc["id"] for doc in documents]
+def build_lexical_scorer(documents):
     counts = [Counter(tokenize(doc["text"])) for doc in documents]
     lengths = [sum(count.values()) for count in counts]
     size = len(documents)
@@ -67,30 +68,46 @@ def main() -> None:
         for term, frequency in frequencies.items()
     }
     vectors = [tfidf(count, tfidf_idf) for count in counts]
+
+    def score_query(question: str, method: str):
+        query = Counter(
+            term for term in tokenize(question) if term in frequencies
+        )
+        if method == "TF-IDF":
+            query_vector = tfidf(query, tfidf_idf)
+            return [
+                sum(
+                    weight * vector.get(term, 0.0)
+                    for term, weight in query_vector.items()
+                )
+                for vector in vectors
+            ]
+        if method == "BM25":
+            return [
+                bm25(query, count, bm25_idf, length / mean_length)
+                for count, length in zip(counts, lengths, strict=True)
+            ]
+        raise ValueError(f"Unknown lexical method: {method}")
+
+    return score_query
+
+
+def main() -> None:
+    corpus_path = OUTPUT / "pilot_documents.jsonl"
+    lines = corpus_path.read_text(encoding="utf-8").splitlines()
+    documents = [json.loads(line) for line in lines]
+    questions_path = OUTPUT.parent / "pilot_questions.json"
+    questions = json.loads(questions_path.read_text(encoding="utf-8"))
+    doc_ids = [doc["id"] for doc in documents]
+    score_query = build_lexical_scorer(documents)
     results = {"TF-IDF": [], "BM25": []}
 
     for index, item in enumerate(questions, 1):
         relevant = set(item["relevant"])
         if not relevant or not relevant.issubset(doc_ids):
             raise ValueError(f"Invalid labels for pilot question {index}")
-        query = Counter(
-            term for term in tokenize(item["question"]) if term in frequencies
-        )
-        query_vector = tfidf(query, tfidf_idf)
-        scores = {
-            "TF-IDF": [
-                sum(
-                    weight * vector.get(term, 0.0)
-                    for term, weight in query_vector.items()
-                )
-                for vector in vectors
-            ],
-            "BM25": [
-                bm25(query, count, bm25_idf, length / mean_length)
-                for count, length in zip(counts, lengths, strict=True)
-            ],
-        }
-        for method, values in scores.items():
+        for method in results:
+            values = score_query(item["question"], method)
             ranking = rank(doc_ids, values)
             results[method].append(metrics(ranking, relevant, k=3))
             print(f"{index} {method}: {', '.join(ranking[:3])}")
