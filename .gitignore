@@ -233,3 +233,15 @@ __marimo__/
 credentials.json
 secrets.json
 .DS_Store
+
+# Generated corpus
+/data/corpus/
+
+# Local model artifacts
+/models/
+*.safetensors
+*.gguf
+*.onnx
+*.pt
+*.pth
+*.ckpt
